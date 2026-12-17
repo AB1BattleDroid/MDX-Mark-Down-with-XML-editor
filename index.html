@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <style>
+    body { margin: 0; padding: 24px; background: #e2e8f0; font-family: Arial, sans-serif; }
+    .toolbar { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+    .page-canvas {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 0 auto;
+      padding: 0.75in;
+      box-sizing: border-box;
+      background: #fff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .mdx-page-break {
+      border-top: 2px dashed #94a3b8;
+      margin: 16px 0;
+      padding-top: 4px;
+      font-size: 11px;
+      color: #64748b;
+      text-align: right;
+    }
+    #source-box {
+      display: none;
+      width: 8.5in;
+      height: 11in;
+      margin: 0 auto;
+      padding: 16px;
+      box-sizing: border-box;
+      font-family: Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <button id="btn-minus" type="button">A- (-1)</button>
+    <button id="btn-plus" type="button">A+ (+1)</button>
+    <button id="btn-break" type="button">Page Break (&lt;/&gt;)</button>
+    <button id="btn-toggle" type="button">Toggle Source</button>
+  </div>
+
+  <div id="visual-wrap" class="page-canvas">
+    <div id="editor"></div>
+  </div>
+  <textarea id="source-box"></textarea>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
