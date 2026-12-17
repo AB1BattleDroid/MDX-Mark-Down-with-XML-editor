@@ -3,8 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <style>
-    body { margin: 0; padding: 24px; background: #e2e8f0; font-family: Arial, sans-serif; }
-    .toolbar { display: flex; gap: 8px; justify-content: center; margin-bottom: 16px; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #e2e8f0;
+      font-family: Arial, sans-serif;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      background: #ffffff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      max-width: 8.5in;
+      margin: 0 auto 16px auto;
+    }
+    .toolbar button,
+    .toolbar select {
+      padding: 5px 9px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      background: #f8fafc;
+      color: #0f172a;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .toolbar button:hover {
+      background: #e2e8f0;
+    }
+    .toolbar .sep {
+      width: 1px;
+      height: 20px;
+      background: #cbd5e1;
+      margin: 0 2px;
+    }
     .page-canvas {
       width: 8.5in;
       min-height: 11in;
@@ -13,6 +49,12 @@
       box-sizing: border-box;
       background: #fff;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+    .page-canvas blockquote {
+      margin: 0.5em 0 0.5em 1.5em;
+      padding-left: 0.75em;
+      border-left: 3px solid #94a3b8;
+      color: #334155;
     }
     .mdx-page-break {
       border-top: 2px dashed #94a3b8;
@@ -30,15 +72,49 @@
       padding: 16px;
       box-sizing: border-box;
       font-family: Consolas, monospace;
+      font-size: 13px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      background: #ffffff;
     }
   </style>
 </head>
 <body>
   <div class="toolbar">
-    <button id="btn-minus" type="button">A- (-1)</button>
-    <button id="btn-plus" type="button">A+ (+1)</button>
+    <select id="heading-select" aria-label="Heading style">
+      <option value="paragraph">Normal Text</option>
+      <option value="h1">Heading 1</option>
+      <option value="h2">Heading 2</option>
+      <option value="h3">Heading 3</option>
+    </select>
+
+    <select id="font-select" aria-label="Document font">
+      <option value="Arial">Arial</option>
+      <option value="Georgia">Georgia</option>
+      <option value="Times New Roman">Times New Roman</option>
+      <option value="Courier New">Courier New</option>
+    </select>
+
+    <div class="sep"></div>
+
+    <button id="btn-bold" type="button"><strong>B</strong></button>
+    <button id="btn-italic" type="button"><em>I</em></button>
+    <button id="btn-highlight" type="button">Highlight</button>
+
+    <div class="sep"></div>
+
+    <button id="btn-indent" type="button">Indent +</button>
+    <button id="btn-outdent" type="button">Outdent -</button>
+    <button id="btn-minus" type="button">Size - (<-)</button>
+    <button id="btn-plus" type="button">Size + (<+)</button>
     <button id="btn-break" type="button">Page Break (&lt;/&gt;)</button>
-    <button id="btn-toggle" type="button">Toggle Source</button>
+
+    <div class="sep"></div>
+
+    <input id="file-input" type="file" accept=".mdx,.md,.txt" style="display: none;" />
+    <button id="btn-upload" type="button">Upload .mdx</button>
+    <button id="btn-download" type="button">Download .mdx</button>
+    <button id="btn-toggle" type="button">Source View</button>
   </div>
 
   <div id="visual-wrap" class="page-canvas">
